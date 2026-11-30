@@ -3,6 +3,7 @@
 import { Avatar } from '@erp/web-ui/Avatar';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { API_URL } from '@erp/web-ui/api';
 import { api, setSession } from '@/lib/client';
 
 // Dev sign-in with the seeded demo people. Production: phone OTP first (C6),
@@ -43,7 +44,7 @@ export default function DemoSignIn() {
       {error && (
         <div className="banner critical" role="alert">
           <strong>Could not sign in</strong>
-          {error} Is the API running on port 4000?
+          {error} {API_URL.includes('localhost') ? 'Is the API running on port 4000?' : 'The server may be starting up. Wait a moment and try again.'}
         </div>
       )}
       <div className="list">
